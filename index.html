@@ -1,37 +1,29 @@
 
-* {
-  box-sizing: border-box;
-}
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Enzyme Function Model</title>
+<style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #0b1220;
-  color: #e8f1f0;
+  background: #f2f7f5;
+  color: #183b35;
 }
-
 header {
   min-height: 90vh;
-  background: linear-gradient(135deg, #050b16, #102b35, #123b37);
+  background: linear-gradient(135deg,#123b37,#26745e);
   color: white;
   display: grid;
   place-content: center;
   text-align: center;
   padding: 30px;
 }
-
-header h1 {
-  font-size: clamp(35px, 6vw, 65px);
-  margin: 10px;
-}
-
-header p {
-  font-size: 18px;
-  max-width: 600px;
-  line-height: 1.6;
-  color: #c5d8d5;
-}
-
+header h1 { font-size: clamp(35px,6vw,65px); margin: 10px; }
+header p { font-size: 18px; max-width: 600px; line-height: 1.6; }
 section {
   min-height: 85vh;
   padding: 65px 20px;
@@ -40,47 +32,32 @@ section {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: #111c2d;
-  border-bottom: 1px solid #26394a;
+  border-bottom: 1px solid #d5e4dc;
 }
-
-section h2 {
-  font-size: 32px;
-  color: #71e0ad;
-}
-
-section p {
-  max-width: 650px;
-  line-height: 1.7;
-  color: #c4d2dc;
-}
-
+section h2 { font-size: 32px; }
+section p { max-width: 650px; line-height: 1.7; }
 .model {
-  width: min(90%, 550px);
+  width: min(90%,550px);
   height: 230px;
-  background: #1b2b40;
-  border: 1px solid #34485b;
+  background: white;
   border-radius: 20px;
   margin: 25px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
-  box-shadow: 0 8px 25px #00000040;
+  box-shadow: 0 8px 25px #163b3515;
   overflow: hidden;
 }
-
 .enzyme {
   width: 160px;
   height: 130px;
-  background: #39d69a;
+  background: #54bd91;
   border-radius: 48% 45% 40% 50%;
   position: absolute;
   left: 15%;
   transition: all .7s;
-  box-shadow: 0 0 20px #39d69a40;
 }
-
 .enzyme::after {
   content: "";
   position: absolute;
@@ -88,101 +65,241 @@ section p {
   top: 37px;
   width: 35px;
   height: 35px;
-  background: #1b2b40;
+  background: white;
   border-radius: 50%;
 }
-
 .substrate {
   width: 40px;
   height: 40px;
-  background: #ffb454;
+  background: #e9a34d;
   position: absolute;
   right: 20%;
   border-radius: 8px;
   transform: rotate(45deg);
   transition: all 1s;
-  box-shadow: 0 0 15px #ffb45455;
 }
-
+.model.active .substrate {
+  right: 48%;
+}
 .denatured {
   transform: rotate(25deg) scale(.8);
   border-radius: 20% 65% 25% 70%;
-  background: #ff626c;
+  background: #dc7777;
 }
-
 button {
-  background: #164d42;
-  color: #eafff5;
-  border: 1px solid #267b62;
+  background: #26745e;
+  color: white;
+  border: none;
   padding: 12px 20px;
   border-radius: 9px;
   cursor: pointer;
   margin: 5px;
   font-size: 14px;
 }
-
-button:hover {
-  background: #23805e;
-}
-
-button:focus-visible {
-  outline: 3px solid #71e0ad;
-}
-
-.buttons {
-  margin: 15px;
-}
-
+button:hover { background: #174b3c; }
+button:focus-visible { outline: 3px solid orange; }
+.buttons { margin: 15px; }
 .bar {
-  width: min(80%, 400px);
+  width: min(80%,400px);
   height: 14px;
-  background: #293b4e;
+  background: #d9e5df;
   border-radius: 20px;
   overflow: hidden;
   margin: 15px;
 }
-
 .fill {
   height: 100%;
   width: 100%;
-  background: #39d69a;
-  border-radius: 20px;
+  background: #42aa79;
   transition: width .6s;
 }
-
-.rate {
-  font-weight: bold;
-  color: #71e0ad;
-}
-
+.rate { font-weight: bold; }
 .tag {
-  background: #183c36;
-  color: #8df0bd;
+  background: #e1f1e8;
   padding: 9px 15px;
   border-radius: 20px;
   display: inline-block;
   margin: 5px;
   font-size: 13px;
 }
-
 .fade {
   opacity: 0;
   transform: translateY(40px);
   transition: opacity .8s, transform .8s;
 }
-
 .fade.visible {
   opacity: 1;
   transform: translateY(0);
 }
-
 footer {
   text-align: center;
   padding: 40px;
-  background: #050b16;
-  color: #e8f1f0;
+  background: #123b37;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>How Do Enzymes Work?</h1>
+  <p>Explore how pH, temperature, and enzyme concentration affect enzyme activity through this interactive model.</p>
+  <p>↓ Scroll to explore ↓</p>
+</header>
+
+<section class="fade">
+  <h2>1. Normal Enzyme Function</h2>
+  <p>Under normal conditions, an enzyme has the correct shape for its substrate to fit into the active site. The enzyme binds to the substrate and speeds up a chemical reaction.</p>
+  <div class="model">
+    <div class="enzyme"></div>
+    <div class="substrate"></div>
+  </div>
+  <span class="tag">Correct enzyme shape</span>
+  <span class="tag">Successful substrate binding</span>
+  <p class="rate">Reaction Rate: HIGH</p>
+  <div class="bar"><div class="fill" style="width:100%"></div></div>
+</section>
+
+<section class="fade">
+  <h2>2. Changing pH</h2>
+  <p>Changing pH can affect the enzyme's shape. If the environment becomes too acidic or too basic, the active site may change, preventing the substrate from fitting correctly.</p>
+  <div class="model" id="phModel">
+    <div class="enzyme" id="phEnzyme"></div>
+    <div class="substrate"></div>
+  </div>
+  <div class="buttons">
+    <button onclick="changePH('normal')">Optimal pH</button>
+    <button onclick="changePH('acid')">Too Acidic</button>
+    <button onclick="changePH('base')">Too Basic</button>
+  </div>
+  <p class="rate" id="phRate">Reaction Rate: HIGH</p>
+  <div class="bar"><div class="fill" id="phBar"></div></div>
+  <p id="phText">The enzyme maintains its normal shape and binds to the substrate.</p>
+</section>
+
+<section class="fade">
+  <h2>3. Changing Temperature</h2>
+  <p>Temperature affects how quickly molecules move. Cold temperatures slow down molecular movement. Extremely high temperatures can denature an enzyme and change its active site.</p>
+  <div class="model">
+    <div class="enzyme" id="tempEnzyme"></div>
+    <div class="substrate"></div>
+  </div>
+  <div class="buttons">
+    <button onclick="changeTemp('cold')">Cold</button>
+    <button onclick="changeTemp('normal')">Optimal</button>
+    <button onclick="changeTemp('hot')">Too Hot</button>
+  </div>
+  <p class="rate" id="tempRate">Reaction Rate: HIGH</p>
+  <div class="bar"><div class="fill" id="tempBar"></div></div>
+  <p id="tempText">At the optimal temperature, the enzyme works efficiently.</p>
+</section>
+
+<section class="fade">
+  <h2>4. Changing Enzyme Concentration</h2>
+  <p>Increasing enzyme concentration adds more active sites. This allows more substrate molecules to react at the same time, increasing the reaction rate when enough substrate is available.</p>
+  <div class="model" id="concModel">
+    <div class="enzyme" style="left:10%"></div>
+    <div class="enzyme" style="left:39%;transform:scale(.7)"></div>
+    <div class="enzyme" style="left:67%;transform:scale(.5)"></div>
+  </div>
+  <div class="buttons">
+    <button onclick="changeConc('low')">Low</button>
+    <button onclick="changeConc('normal')">Normal</button>
+    <button onclick="changeConc('high')">High</button>
+  </div>
+  <p class="rate" id="concRate">Reaction Rate: MODERATE</p>
+  <div class="bar"><div class="fill" id="concBar" style="width:55%"></div></div>
+  <p id="concText">A normal amount of enzyme provides a moderate number of active sites.</p>
+</section>
+
+<footer>
+  <h2>Lab Conclusion</h2>
+  <p>Enzyme activity depends on environmental conditions and the availability of enzymes and substrates.</p>
+  <p>Optimal pH and temperature help enzymes maintain their shape and function. Increasing enzyme concentration can increase reaction rate.</p>
+</footer>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
+  });
+}, {threshold: 0.15});
+
+document.querySelectorAll(".fade").forEach(section => {
+  observer.observe(section);
+});
+
+// pH experiment
+function changePH(condition) {
+  const enzyme = document.getElementById("phEnzyme");
+  const bar = document.getElementById("phBar");
+  const rate = document.getElementById("phRate");
+  const text = document.getElementById("phText");
+
+  enzyme.classList.remove("denatured");
+
+  if (condition === "normal") {
+    bar.style.width = "100%";
+    rate.textContent = "Reaction Rate: HIGH";
+    text.textContent = "Optimal pH allows the enzyme to maintain its active-site shape.";
+  } else {
+    enzyme.classList.add("denatured");
+    bar.style.width = "20%";
+    rate.textContent = "Reaction Rate: LOW";
+    text.textContent = condition === "acid"
+      ? "Too much acidity changes the enzyme's structure and makes substrate binding difficult."
+      : "Too much alkalinity can change the active site and reduce enzyme activity.";
+  }
 }
 
-footer p {
-  color: #b8ccc9;
+// Temperature experiment
+function changeTemp(condition) {
+  const enzyme = document.getElementById("tempEnzyme");
+  const bar = document.getElementById("tempBar");
+  const rate = document.getElementById("tempRate");
+  const text = document.getElementById("tempText");
+
+  enzyme.classList.remove("denatured");
+
+  if (condition === "cold") {
+    bar.style.width = "25%";
+    rate.textContent = "Reaction Rate: LOW";
+    text.textContent = "Cold temperatures slow molecular movement and reduce successful collisions.";
+  } else if (condition === "normal") {
+    bar.style.width = "100%";
+    rate.textContent = "Reaction Rate: HIGH";
+    text.textContent = "At the optimal temperature, the enzyme works efficiently.";
+  } else {
+    enzyme.classList.add("denatured");
+    bar.style.width = "5%";
+    rate.textContent = "Reaction Rate: VERY LOW";
+    text.textContent = "Excessive heat denatures the enzyme and changes its active site.";
+  }
 }
+
+// Enzyme concentration experiment
+function changeConc(condition) {
+  const bar = document.getElementById("concBar");
+  const rate = document.getElementById("concRate");
+  const text = document.getElementById("concText");
+
+  if (condition === "low") {
+    bar.style.width = "25%";
+    rate.textContent = "Reaction Rate: LOW";
+    text.textContent = "Fewer enzymes mean fewer available active sites.";
+  } else if (condition === "normal") {
+    bar.style.width = "55%";
+    rate.textContent = "Reaction Rate: MODERATE";
+    text.textContent = "A normal amount of enzyme provides a moderate number of active sites.";
+  } else {
+    bar.style.width = "100%";
+    rate.textContent = "Reaction Rate: HIGH";
+    text.textContent = "More enzymes provide more active sites and allow more reactions to occur.";
+  }
+}
+</script>
+</body>
+</html>
